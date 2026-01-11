@@ -1,0 +1,2706 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📖Pílulas da Sabedoria📖</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Reset e variáveis CSS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary-pink: #ff6b8b;
+            --secondary-pink: #ffccd5;
+            --background-pink: #fff0f3;
+            --text-dark: #590d22;
+            --accent-red: #c9184a;
+            --card-white: #fff;
+            --shadow-light: rgba(255, 107, 139, 0.2);
+            --transition: all 0.3s ease;
+        }
+
+        body.dark-theme {
+            --primary-pink: #ff4d6d;
+            --secondary-pink: #3a0ca3;
+            --background-pink: #1a1a2e;
+            --text-dark: #f8f9fa;
+            --accent-red: #ff4d6d;
+            --card-white: #16213e;
+            --shadow-light: rgba(0, 0, 0, 0.3);
+        }
+
+        body.purple-theme {
+            --primary-pink: #9d4edd;
+            --secondary-pink: #c77dff;
+            --background-pink: #f7e7ff;
+            --text-dark: #3c096c;
+            --accent-red: #7b2cbf;
+        }
+
+        body.blue-theme {
+            --primary-pink: #4cc9f0;
+            --secondary-pink: #4361ee;
+            --background-pink: #e2f0ff;
+            --text-dark: #1d3557;
+            --accent-red: #3a86ff;
+        }
+
+        body {
+            background-color: var(--background-pink);
+            color: var(--text-dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Classes utilitárias */
+        .hidden {
+            display: none !important;
+        }
+
+        .screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            overflow-y: auto;
+            transition: opacity 0.5s ease;
+            padding: 0;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-pink) 0%, var(--secondary-pink) 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px var(--shadow-light);
+            transition: var(--transition);
+            margin: 20px auto;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px var(--shadow-light);
+        }
+
+        /* Tela 1 - Introdução */
+        #screen1 {
+            background: linear-gradient(135deg, #ffccd5 0%, #ffb3c1 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        body.dark-theme #screen1 {
+            background: linear-gradient(135deg, #3a0ca3 0%, #7209b7 100%);
+        }
+
+        .intro-text {
+            font-size: 2.5rem;
+            font-weight: 300;
+            color: #590d22;
+            padding: 0 20px;
+            opacity: 0;
+            animation: fadeInText 2s ease forwards 0.5s;
+            font-family: 'Dancing Script', cursive;
+            max-width: 800px;
+            line-height: 1.4;
+            margin-bottom: 50px;
+        }
+
+        body.dark-theme .intro-text {
+            color: #f8f9fa;
+        }
+
+        @keyframes fadeInText {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .loading-container {
+            margin-top: 100px; /* Barra mais para baixo */
+            width: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .loading-text {
+            text-align: center;
+            color: #590d22;
+            font-weight: 500;
+            font-size: 1.2rem;
+        }
+
+        body.dark-theme .loading-text {
+            color: #f8f9fa;
+        }
+
+        .loading-bar {
+            height: 12px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .loading-progress {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff758c 0%, #ff7eb3 100%);
+            border-radius: 10px;
+            animation: loadProgress 3s ease forwards;
+        }
+
+        @keyframes loadProgress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        /* Menu três pontos (APENAS na tela 2) */
+        .header-controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            z-index: 1001;
+        }
+
+        .control-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            cursor: pointer;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: var(--card-white);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            min-width: 200px;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(-10px);
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 1002;
+        }
+
+        .dropdown-menu.active {
+            opacity: 1;
+            transform: translateY(0);
+            visibility: visible;
+        }
+
+        .menu-item {
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+            color: var(--text-dark);
+        }
+
+        .menu-item:hover {
+            background-color: var(--secondary-pink);
+            color: var(--primary-pink);
+        }
+
+        /* Tela 2 - Menu Principal */
+        #screen2 {
+            background-color: var(--background-pink);
+            display: none;
+        }
+
+        .screen2-header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-top: 80px;
+        }
+
+        .screen2-header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            color: var(--primary-pink);
+            margin-bottom: 10px;
+        }
+
+        .screen2-header p {
+            color: var(--text-dark);
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+            padding: 0 20px;
+            max-height: calc(100vh - 250px);
+            overflow-y: auto;
+        }
+
+        /* Diminuindo o tamanho dos botões */
+        .menu-btn {
+            background: var(--card-white);
+            border: none;
+            border-radius: 15px;
+            padding: 25px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px var(--shadow-light);
+            min-height: 180px;
+            justify-content: center;
+        }
+
+        .menu-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px var(--shadow-light);
+        }
+
+        .menu-btn i {
+            font-size: 2.5rem;
+            color: var(--primary-pink);
+            margin-bottom: 5px;
+        }
+
+        .menu-btn h3 {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .menu-btn p {
+            color: var(--text-dark);
+            text-align: center;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            opacity: 0.8;
+        }
+
+        /* Botão voltar */
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            cursor: pointer;
+            padding: 12px 20px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            z-index: 1001;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateX(-5px);
+        }
+
+        /* Tela 3 - Frase do Dia (Ocupa tela toda) */
+        #screen3 {
+            background-color: var(--background-pink);
+            display: none;
+            padding: 0;
+        }
+
+        .phrase-container {
+            background: var(--card-white);
+            border-radius: 0;
+            padding: 80px 20px;
+            max-width: 100%;
+            margin: 0;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .date-display {
+            color: var(--primary-pink);
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .phrase-content {
+            font-size: 2rem;
+            line-height: 1.6;
+            color: var(--text-dark);
+            margin-bottom: 40px;
+            font-weight: 300;
+            padding: 0 20px;
+            max-width: 800px;
+        }
+
+        .favorite-btn {
+            background: none;
+            border: none;
+            font-size: 2.5rem;
+            cursor: pointer;
+            margin: 30px 0;
+            transition: var(--transition);
+        }
+
+        .favorite-btn .far {
+            color: #ccc;
+        }
+
+        .favorite-btn .fas {
+            color: var(--accent-red);
+        }
+
+        .use-btn {
+            background: linear-gradient(135deg, var(--primary-pink) 0%, var(--secondary-pink) 100%);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px auto;
+            transition: var(--transition);
+        }
+
+        .use-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px var(--shadow-light);
+        }
+
+        /* Tela 4 - Reflexões (Ocupa tela toda) */
+        #screen4 {
+            background-color: var(--background-pink);
+            display: none;
+            padding: 0;
+        }
+
+        .messages-fullscreen {
+            padding: 80px 20px 40px;
+            min-height: 100vh;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tab-container {
+            background: var(--card-white);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 100%;
+            box-shadow: 0 5px 15px var(--shadow-light);
+            min-height: calc(100vh - 160px);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+            padding-bottom: 15px;
+        }
+
+        .tab {
+            padding: 10px 25px;
+            background: none;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            color: var(--text-dark);
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, var(--primary-pink) 0%, var(--secondary-pink) 100%);
+            color: white;
+        }
+
+        .messages-container {
+            max-height: calc(100vh - 250px);
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        .message-item {
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            position: relative;
+            border-left: 4px solid var(--primary-pink);
+            transition: var(--transition);
+        }
+
+        .message-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px var(--shadow-light);
+        }
+
+        .message-text {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            padding-right: 40px;
+        }
+
+        .message-heart {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #ccc;
+            transition: var(--transition);
+            padding: 5px;
+        }
+
+        .message-heart.liked {
+            color: var(--accent-red);
+        }
+
+        .message-heart:hover {
+            transform: scale(1.2);
+        }
+
+        /* Tela 5 - Outras Frases (Ocupa tela toda) */
+        #screen5 {
+            background-color: var(--background-pink);
+            display: none;
+            padding: 0;
+        }
+
+        .phrases-fullscreen {
+            padding: 80px 20px 40px;
+            min-height: 100vh;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .phrases-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .phrase-card {
+            background: var(--card-white);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px var(--shadow-light);
+            transition: var(--transition);
+            position: relative;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .phrase-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px var(--shadow-light);
+        }
+
+        .phrase-card-content {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .phrase-card-author {
+            color: var(--primary-pink);
+            font-weight: 500;
+            text-align: right;
+            font-size: 0.9rem;
+        }
+
+        /* Tela 6 - Configurações (Ocupa tela toda) */
+        #screen6 {
+            background-color: var(--background-pink);
+            display: none;
+            padding: 0;
+        }
+
+        .settings-fullscreen {
+            padding: 80px 20px 40px;
+            min-height: 100vh;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .settings-container {
+            background: var(--card-white);
+            border-radius: 25px;
+            padding: 30px;
+            max-width: 100%;
+            margin: 20px auto;
+            box-shadow: 0 10px 30px var(--shadow-light);
+        }
+
+        .setting-item {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .setting-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .setting-title {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-colors {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .color-option.active {
+            border-color: var(--text-dark);
+            transform: scale(1.1);
+        }
+
+        .color-pink { background: #ff6b8b; }
+        .color-purple { background: #9d4edd; }
+        .color-blue { background: #4cc9f0; }
+        .color-gray { background: #6c757d; }
+        .color-dark { background: #1a1a2e; }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background-color: var(--primary-pink);
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(30px);
+        }
+
+        /* Tela 7 - Favoritos (Ocupa tela toda) */
+        #screen7 {
+            background-color: var(--background-pink);
+            display: none;
+            padding: 0;
+        }
+
+        .favorites-fullscreen {
+            padding: 80px 20px 40px;
+            min-height: 100vh;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .favorite-item {
+            background: var(--card-white);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px var(--shadow-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .favorite-item:hover {
+            transform: translateX(5px);
+        }
+
+        .favorite-text {
+            flex: 1;
+            font-size: 1.1rem;
+            line-height: 1.5;
+            color: var(--text-dark);
+        }
+
+        .favorite-remove {
+            background: none;
+            border: none;
+            color: var(--accent-red);
+            font-size: 1.3rem;
+            cursor: pointer;
+            padding: 5px 10px;
+            transition: var(--transition);
+        }
+
+        .favorite-remove:hover {
+            transform: scale(1.2);
+        }
+
+        /* Tela 8 - Sobre (Ocupa tela toda) */
+        #screen8 {
+            background-color: var(--background-pink);
+            display: none;
+            padding: 0;
+        }
+
+        .about-fullscreen {
+            padding: 80px 20px 40px;
+            min-height: 100vh;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-container {
+            background: var(--card-white);
+            border-radius: 25px;
+            padding: 40px;
+            max-width: 100%;
+            margin: 20px auto;
+            box-shadow: 0 10px 30px var(--shadow-light);
+        }
+
+        .about-section {
+            margin-bottom: 30px;
+        }
+
+        .about-section h2 {
+            color: var(--primary-pink);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .about-section p {
+            line-height: 1.6;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        /* Tela 9 - Contato (Ocupa tela toda) */
+        #screen9 {
+            background-color: var(--background-pink);
+            display: none;
+            padding: 0;
+        }
+
+        .contact-fullscreen {
+            padding: 80px 20px 40px;
+            min-height: 100vh;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-container {
+            background: var(--card-white);
+            border-radius: 25px;
+            padding: 40px;
+            max-width: 100%;
+            margin: 20px auto;
+            box-shadow: 0 10px 30px var(--shadow-light);
+            text-align: center;
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        /* Tela 10 - Política (Ocupa tela toda) */
+        #screen10 {
+            background-color: var(--background-pink);
+            display: none;
+            padding: 0;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .intro-text {
+                font-size: 1.8rem;
+            }
+            
+            .buttons-grid {
+                grid-template-columns: 1fr;
+                max-height: calc(100vh - 200px);
+            }
+            
+            .menu-btn {
+                padding: 20px 15px;
+                min-height: 160px;
+            }
+            
+            .phrase-content {
+                font-size: 1.6rem;
+            }
+            
+            .phrases-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-controls {
+                top: 15px;
+                right: 15px;
+            }
+            
+            .control-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 1.3rem;
+            }
+            
+            .back-btn {
+                top: 15px;
+                left: 15px;
+                padding: 10px 15px;
+                font-size: 1rem;
+            }
+            
+            .messages-fullscreen,
+            .phrases-fullscreen,
+            .settings-fullscreen,
+            .favorites-fullscreen,
+            .about-fullscreen,
+            .contact-fullscreen {
+                padding: 70px 15px 30px;
+            }
+            
+            .phrase-container {
+                padding: 60px 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .intro-text {
+                font-size: 1.5rem;
+            }
+            
+            .menu-btn h3 {
+                font-size: 1.2rem;
+            }
+            
+            .menu-btn i {
+                font-size: 2rem;
+            }
+            
+            .phrase-content {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Tela 1 - Introdução -->
+    <div id="screen1" class="screen active">
+        <div class="container">
+            <div class="intro-text">
+                Mensagens para amar melhor e viver com propósito
+            </div>
+            
+            <div class="loading-container">
+                <div class="loading-text">Carregando ...</div>
+                <div class="loading-bar">
+                    <div class="loading-progress"></div>
+                </div>
+                <button id="continueBtn" class="btn-primary hidden">
+                    <i class="fas fa-heart"></i> Continuar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela 2 - Menu Principal -->
+    <div id="screen2" class="screen">
+        <!-- Botão voltar -->
+        <button class="back-btn" onclick="showScreen('screen1')">
+            <i class="fas fa-arrow-left"></i> Voltar
+        </button>
+        
+        <!-- Controles apenas nesta tela -->
+        <div class="header-controls">
+            <button class="control-btn" onclick="showScreen('screen7')" title="Favoritos">
+                <i class="fas fa-heart" style="color: var(--accent-red);"></i>
+            </button>
+            
+            <button class="control-btn" onclick="showScreen('screen6')" title="Configurações">
+                <i class="fas fa-cog"></i>
+            </button>
+            
+            <button class="control-btn" id="menuToggle" title="Menu">
+                <i class="fas fa-ellipsis-v"></i>
+            </button>
+            
+            <div class="dropdown-menu" id="dropdownMenu">
+                <div class="menu-item" onclick="showScreen('screen8')">
+                    <i class="fas fa-info-circle"></i> Sobre
+                </div>
+                <div class="menu-item" onclick="showScreen('screen9')">
+                    <i class="fas fa-phone"></i> Contato
+                </div>
+                <div class="menu-item" onclick="showScreen('screen10')">
+                    <i class="fas fa-shield-alt"></i> Política de Privacidade
+                </div>
+            </div>
+        </div>
+        
+        <div class="container">
+            <div class="screen2-header">
+                <h1>Pílulas da Sabedoria</h1>
+                <p>Selecione e inaugure sua existência sublime e afeição arrebatadora</p>
+            </div>
+            
+            <div class="buttons-grid">
+                <button class="menu-btn" onclick="showScreen('screen3')">
+                    <i class="fas fa-calendar-day"></i>
+                    <h3>Frase do Dia</h3>
+                    <p>Inspire-se com uma mensagem especial para hoje</p>
+                </button>
+                
+                <button class="menu-btn" onclick="showScreen('screen4')">
+                    <i class="fas fa-brain"></i>
+                    <h3>Reflexões</h3>
+                    <p>Mensagens profundas para refletir sobre a vida</p>
+                </button>
+                
+                <button class="menu-btn" onclick="showScreen('screen5')">
+                    <i class="fas fa-heart"></i>
+                    <h3>Outras Frases</h3>
+                    <p>Coleção de mensagens românticas para apaixonados</p>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela 3 - Frase do Dia -->
+    <div id="screen3" class="screen">
+        <button class="back-btn" onclick="showScreen('screen2')">
+            <i class="fas fa-arrow-left"></i> Voltar
+        </button>
+        
+        <div class="phrase-container">
+            <div class="date-display">
+                <i class="fas fa-calendar"></i>
+                <span id="currentDate">05 de Janeiro de 2026</span>
+            </div>
+            
+            <div class="phrase-content" id="dailyPhrase">
+                Deixamos de temer aquilo que aprendemos a entender.
+            </div>
+            
+            <button class="favorite-btn" id="favoriteBtn">
+                <i class="far fa-heart"></i>
+            </button>
+            
+            <button class="use-btn" id="usePhraseBtn">
+                <i class="fas fa-copy"></i> Usar Frase
+            </button>
+        </div>
+    </div>
+
+    <!-- Tela 4 - Reflexões -->
+    <div id="screen4" class="screen">
+        <button class="back-btn" onclick="showScreen('screen2')">
+            <i class="fas fa-arrow-left"></i> Voltar
+        </button>
+        
+        <div class="messages-fullscreen">
+            <div class="tab-container">
+                <div class="tabs">
+                    <button class="tab active" onclick="switchTab('reflections')">Reflexões</button>
+                    <button class="tab" onclick="switchTab('images')">Frases Imagens</button>
+                </div>
+                
+                <div class="messages-container" id="reflectionsTab">
+                    <!-- 20 mensagens de reflexão --><!-- 100 MENSAGENS CONSTRUTIVAS -->
+<!-- COLE ESTE CÓDIGO DENTRO DA DIV messages-container NA TELA 4 (REFLEXÕES) -->
+
+<div class="message-item">
+    <div class="message-text">Se você não tem coragem, não adianta ter vontade.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">Algumas coisas não precisam fazer sentido, basta valer a pena.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">O medo é uma parede entre você e o seu crescimento.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A vida é curta demais para viver na dúvida.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">Não espere por condições perfeitas, comece com as que você tem.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A consistência supera a intensidade a longo prazo.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">Seu maior concorrente deve ser a pessoa que você foi ontem.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A disciplina é a ponte entre metas e conquistas.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">Não tenha medo de recomeçar, tenha medo de nunca tentar.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">As melhores coisas da vida estão do outro lado do medo.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">Você não precisa ver toda a escada, apenas dê o primeiro passo.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">O fracasso é apenas uma oportunidade para recomeçar com mais inteligência.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A paciência não é esperar, é manter uma boa atitude enquanto espera.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">Se você quer algo que nunca teve, precisa fazer algo que nunca fez.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A gratidão transforma o que temos em suficiente.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">Não compare seu capítulo 1 com o capítulo 20 de alguém.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">O sucesso é a soma de pequenos esforços repetidos dia após dia.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A mente que se abre a uma nova ideia jamais voltará ao seu tamanho original.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">Não é sobre ter tempo, é sobre fazer tempo.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A qualidade dos seus pensamentos determina a qualidade da sua vida.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">O hábito pode ser seu melhor servo ou seu pior mestre.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">Apressar-se devagar é a chave para chegar longe.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">Não espere por uma crise para descobrir o que é importante.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A simplicidade é o último grau de sofisticação.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">As pessoas mais fortes não são as que mostram força na frente dos outros, mas as que conquistam batalhas que ninguém vê.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A melhor maneira de prever o futuro é criá-lo.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">Não tenha medo de desistir do bom para perseguir o ótimo.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A adversidade revela o gênio, a prosperidade o esconde.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A diferença entre o possível e o impossível está na determinação.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">Não fique esperando por oportunidades, crie-as.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A verdadeira educação é aprender a pensar, não o que pensar.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">O maior risco é não correr nenhum risco.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A motivação é o que faz você começar, o hábito é o que faz você continuar.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A criatividade é a inteligência se divertindo.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">Não diga que não tem tempo, você tem exatamente as mesmas horas por dia que as pessoas que fizeram história.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A felicidade não é algo pronto, vem de suas próprias ações.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A única maneira de fazer um excelente trabalho é amar o que você faz.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">Não se preocupe com os erros, preocupe-se com as oportunidades que você perde por nem tentar.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A melhor vingança é um sucesso estrondoso.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">O conhecimento é a única coisa que não podem tirar de você.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A vida é 10% do que acontece com você e 90% de como você reage.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">Não limite seus desafios, desafie seus limites.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A persistência é o caminho do êxito.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">O sucesso não é a chave para a felicidade, a felicidade é a chave para o sucesso.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">Não importa o quão devagar você vá, desde que não pare.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A verdadeira medida de uma pessoa é como ela trata alguém que não lhe pode trazer benefício algum.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">O que você faz hoje pode melhorar todos os seus amanhãs.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">Não tenha medo de ser diferente, tenha medo de ser igual a todo mundo.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A melhor maneira de vencer um argumento é evitando-o.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">O sorriso é a curva que endireita tudo.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">Não existe elevador para o sucesso, você tem que usar as escadas.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A idade é uma questão de mente sobre matéria, se você não se importa, não importa.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">O pessimista vê dificuldade em cada oportunidade, o otimista vê oportunidade em cada dificuldade.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">Não é o mais forte que sobrevive, nem o mais inteligente, mas o que melhor se adapta às mudanças.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A confiança vem da disciplina e do treinamento.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">O trabalho duro vence o talento quando o talento não trabalha duro.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">Não espere, o momento nunca será perfeito.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A única coisa que fica entre você e seu objetivo é a história que você conta a si mesmo de por que não pode alcançá-lo.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">O fracasso é o condimento que dá sabor ao sucesso.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">Não conte os dias, faça os dias contarem.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A paz vem de dentro, não a procure fora.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">O maior prazer na vida é fazer aquilo que as pessoas dizem que você não é capaz de fazer.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">Não deixe que a opinião dos outros se torne a sua realidade.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A vida é o que acontece enquanto você está ocupado fazendo outros planos.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">O único lugar onde sucesso vem antes de trabalho é no dicionário.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">Não se compare com ninguém, você é único.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A força não vem da capacidade física, mas da vontade indomável.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">O universo não conspira contra você, mas também não se inclina para ajudar.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">Não tenha medo de falhar, tenha medo de não tentar.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A mente é tudo, você se torna aquilo que pensa.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">O ontem é história, o amanhã é um mistério, o hoje é uma dádiva, por isso se chama presente.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">Não espere recompensas pelo seu trabalho, faça-o por amor.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A simplicidade é a sofisticação suprema.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">O verdadeiro teste não é se você evita o fracasso, mas se você se deixa abater por ele.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">Não existe atalho para lugar algum que valha a pena visitar.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A inovação distingue um líder de um seguidor.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">O silêncio é o grito mais forte.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">Não fique olhando para o relógio, faça o que ele faz: continue em frente.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A dúvida é o princípio da sabedoria.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">O sucesso consiste em ir de fracasso em fracasso sem perder o entusiasmo.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">Não é sobre ser o melhor, é sobre ser melhor do que você era ontem.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A verdadeira coragem é saber quando não ter medo.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">O que você pensa, você se torna; o que você sente, você atrai; o que você imagina, você cria.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">Não é a carga que o derruba, mas a maneira como você a carrega.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A humildade não é pensar menos de si, é pensar menos em si.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">O maior perigo para a maioria de nós não é ter um objetivo muito alto e falhar, mas ter um objetivo muito baixo e alcançar.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">Não tenha medo de renunciar ao bom para ir atrás do ótimo.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A experiência é uma escola onde as lições custam caro, mas os tolos não aprendem em nenhuma outra.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">O homem que move montanhas começa carregando pequenas pedras.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">Não procure por erros, procure por remédios.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A paciência é amarga, mas seus frutos são doces.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">O sucesso é ir de fracasso em fracasso sem perder o entusiasmo.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">Não tema a mudança, tema a estagnação.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A melhor maneira de encontrar a si mesmo é perder-se no serviço aos outros.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">O que está atrás de nós e o que está à frente são pequenas questões comparadas ao que está dentro de nós.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">Não espere por circunstâncias ideais, crie-as.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A jornada de mil milhas começa com um único passo.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">O conhecimento é poder, mas o entusiasmo puxa o interruptor.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">Não há vento favorável para quem não sabe para onde vai.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A imaginação é mais importante que o conhecimento.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">O pessimista reclama do vento, o otimista espera que ele mude, o realista ajusta as velas.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">Não diga que o céu é o limite quando há pegadas na lua.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">A sabedoria é a recompensa por uma vida inteira ouvindo quando você preferiria ter falado.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">O caráter se revela nas escolhas que fazemos sob pressão.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+<div class="message-item">
+    <div class="message-text">Não procure ser uma pessoa de sucesso, mas uma pessoa de valor.</div>
+    <button class="message-heart"><i class="far fa-heart"></i></button>
+</div>
+                    <div class="message-item">
+                        <div class="message-text">O amor não se vê com os olhos, mas com o coração.</div>
+                        <button class="message-heart"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="message-item">
+                        <div class="message-text">A vida é feita de escolhas, e o amor é a melhor delas.</div>
+                        <button class="message-heart"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="message-item">
+                        <div class="message-text">O verdadeiro amor nunca desiste, mesmo quando tudo parece perdido.</div>
+                        <button class="message-heart"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="message-item">
+                        <div class="message-text">Amar é encontrar na felicidade de outro a própria felicidade.</div>
+                        <button class="message-heart"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="message-item">
+                        <div class="message-text">O tempo não mede o amor, mas a intensidade com que ele é vivido.</div>
+                        <button class="message-heart"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="message-item">
+                        <div class="message-text">O amor verdadeiro não precisa de palavras, ele se sente.</div>
+                        <button class="message-heart"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="message-item">
+                        <div class="message-text">Amar é ver perfeição na imperfeição.</div>
+                        <button class="message-heart"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="message-item">
+                        <div class="message-text">O amor é a única força capaz de transformar um inimigo em amigo.</div>
+                        <button class="message-heart"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="message-item">
+                        <div class="message-text">A vida sem amor é como um jardim sem flores.</div>
+                        <button class="message-heart"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="message-item">
+                        <div class="message-text">O amor não conta os anos, conta os momentos.</div>
+                        <button class="message-heart"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="message-item">
+                        <div class="message-text">Amar é aceitar o outro como ele é, sem tentar mudá-lo.</div>
+                        <button class="message-heart"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="message-item">
+                        <div class="message-text">O verdadeiro amor supera qualquer distância.</div>
+                        <button class="message-heart"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="message-item">
+                        <div class="message-text">Amar é dar sem esperar receber.</div>
+                        <button class="message-heart"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="message-item">
+                        <div class="message-text">O amor é a resposta para todas as perguntas.</div>
+                        <button class="message-heart"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="message-item">
+                        <div class="message-text">A vida é muito curta para não amar intensamente.</div>
+                        <button class="message-heart"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="message-item">
+                        <div class="message-text">O amor verdadeiro não tem fim, só recomeços.</div>
+                        <button class="message-heart"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="message-item">
+                        <div class="message-text">Amar é encontrar a paz no caos.</div>
+                        <button class="message-heart"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="message-item">
+                        <div class="message-text">O amor não exige perfeição, apenas sinceridade.</div>
+                        <button class="message-heart"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="message-item">
+                        <div class="message-text">A vida é um eco: o amor que você dá, volta para você.</div>
+                        <button class="message-heart"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="message-item">
+                        <div class="message-text">O maior presente que você pode dar é o seu amor.</div>
+                        <button class="message-heart"><i class="far fa-heart"></i></button>
+                    </div>
+                </div>
+                
+                <div class="messages-container hidden" id="imagesTab">
+                    <!-- Aqui iriam as imagens -->
+                    <div style="text-align: center; padding: 40px; color: var(--text-dark);">
+                        <i class="fas fa-image" style="font-size: 3rem; margin-bottom: 20px;"></i>
+                        <p>Galeria de imagens com frases reflexivas</p>
+                        <p style="font-size: 0.9rem; margin-top: 10px; opacity: 0.7;">(As imagens serão implementadas conforme as fornecidas)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela 5 - Outras Frases -->
+    <div id="screen5" class="screen">
+        <button class="back-btn" onclick="showScreen('screen2')">
+            <i class="fas fa-arrow-left"></i> Voltar
+        </button>
+        
+        <div class="phrases-fullscreen">
+            <h2 style="text-align: center; margin-bottom: 30px; color: var(--primary-pink);">
+                <i class="fas fa-heart"></i> Mensagens de Amor
+            </h2>
+            
+            <div class="phrases-list">
+                <!-- 20 mensagens de amor --><!-- 100 MENSAGENS DE AMOR -->
+<!-- COLE ESTE CÓDIGO DENTRO DA DIV phrases-list NA TELA 5 -->
+
+<div class="phrase-card">
+    <div class="phrase-card-content">"Cada momento ao seu lado é um novo capítulo da minha história favorita."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Se o amor fosse um sabor, seria o gosto do seu beijo."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Amo você não só pelo que é, mas pelo que eu me torno quando estou com você."</div>
+    <div class="phrase-card-author">- Elizabeth Barrett Browning</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Seu sorriso é meu lugar favorito no mundo inteiro."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Te amar não é uma escolha, é um instinto natural do meu coração."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Entre sete bilhões de pessoas, meu coração escolheu você."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Amar você é a coisa mais certa que já fiz na vida."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Se meu coração fosse uma casa, você seria todas as luzes acesas."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Você transformou meus dias comuns em dias extraordinários."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Amo cada detalhe seu, até os que você acha imperfeitos."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Se eu pudesse escolher uma pessoa para passar a eternidade, escolheria você todas as vezes."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Você é o sonho que eu não sabia que tinha até encontrar."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Meu amor por você não cabe em palavras, mas eu tento expressar mesmo assim."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Você fez meu coração entender o que é batimento perfeito."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Amar você é como respirar: natural, necessário e vital."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Se cada estrela no céu fosse um motivo para te amar, faltariam estrelas."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Você é o paraíso que eu carrego dentro do peito."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Amo como seu abraço me faz sentir em casa, não importa onde estejamos."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Se o amor tivesse uma cara, seria a sua sorrindo para mim."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Você é o melhor capítulo de todas as minhas histórias."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Te amar é minha religião, você é meu altar sagrado."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Cada dia ao seu lado é um presente que eu não mereço, mas que agradeço ter."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Você transformou o simples 'bom dia' na melhor parte do meu dia."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Se pudesse, passaria a vida inteira encontrando novas formas de te fazer feliz."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Amo como seu amor me transformou em uma versão melhor de mim mesmo."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Você é o meu sempre em um mundo de temporários."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Te amar é a única coisa na vida que nunca me canso de fazer."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Se o universo tivesse um propósito, seria nos fazer encontrar."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Você é a melodia que meu coração canta mesmo no silêncio."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Amo cada segundo que passo contigo, até os que passamos em silêncio."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Você é o milagre que eu não sabia que precisava."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Se meu coração fosse um livro, todas as páginas teriam seu nome."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Te amar é como encontrar paz em meio ao caos."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Você é a razão pela qual eu acredito em finais felizes."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Amo como seu amor me faz sentir que posso conquistar o mundo."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Você é o sonho do qual eu nunca quero acordar."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Se cada batida do meu coração fosse uma palavra, todas diriam seu nome."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Te amar é a aventura mais emocionante da minha vida."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Você transformou minhas noites estreladas em constelações do seu nome."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Amo como seu sorriso ilumina até os meus dias mais escuros."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Você é o meu hoje, meu amanhã e todos os sempre que virão."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Se o amor fosse uma viagem, eu viajaria para você eternamente."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Te amar é como finalmente encontrar a peça que faltava no quebra-cabeça da minha vida."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Você é a poesia que meu coração escreve mesmo quando não tenho palavras."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Amo cada detalhe do seu ser, do seu jeito único de ser até seus silêncios."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Você é o milagre cotidiano pelo qual eu agradeço todas as manhãs."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Se pudesse escolher uma estrela no céu, escolheria aquela que brilha como seus olhos."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Te amar é a melhor parte de acordar todos os dias."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Você transformou o amor de um sentimento em um lugar: o lugar onde estou quando estou com você."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Amo como seu amor me faz querer ser uma pessoa melhor todos os dias."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Você é o sorriso que surge nos meus lábios mesmo nos dias difíceis."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Se o paraíso existe, é dentro do seu abraço."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Te amar é a verdade mais bonita que conheço."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Você é o meu norte, meu sul, meu leste e meu oeste."</div>
+    <div class="phrase-card-author">- W. H. Auden</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Amo como sua presença transforma lugares comuns em lugares especiais."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Você é o sonho que eu tive a vida inteira sem saber que estava sonhando."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Se pudesse dar um nome à felicidade, chamaria de você."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Te amar é como finalmente estar onde sempre deveria ter estado."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Você é a calma em minha tempestade, a paz em meu caos."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Amo cada segundo que seu coração bate próximo ao meu."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Você transformou meus medos em coragem apenas por existir."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Se a vida fosse um filme, você seria a cena principal de todos os meus."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Te amar é como encontrar a melodia perfeita para uma música que meu coração sempre soube."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Você é o milagre pelo qual eu rezo todas as noites agradecendo."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Amo como seu amor me faz sentir que posso tocar as estrelas."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Você é a resposta para todas as perguntas que meu coração fazia."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Se cada pôr do sol fosse um momento, guardaria todos para passar com você."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Te amar é a coisa mais natural e sobrenatural que já experimentei."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Você transformou meus planos solitários em sonhos a dois."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Amo como seu jeito de ser completa todos os vazios que eu nem sabia que tinha."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Você é o ar que eu respiro e a razão pela qual meu coração bate."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Se o amor fosse uma cor, seria todas as cores do seu sorriso."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Te amar é como finalmente entender o significado da palavra 'casa'."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Você é a música que toca no meu coração mesmo no silêncio mais absoluto."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Amo como seu amor transforma meus dias cinzas em arco-íris."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Você é o milagre que acontece todos os dias ao meu lado."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Se cada batimento do meu coração fosse uma promessa, todas seriam para você."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Te amar é a jornada mais bonita que já empreendi."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Você transformou meu mundo comum em um lugar mágico."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Amo como seu amor me faz sentir que posso voar mesmo com os pés no chão."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Você é o sonho que se tornou realidade e superou todas as expectativas."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Se a eternidade existisse, eu a passaria inteira te amando."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Te amar é como encontrar paz em meio a uma guerra, calma em meio à tempestade."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Você é a luz que guia meus passos mesmo nos caminhos mais escuros."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Amo como seu amor transforma o ordinário em extraordinário."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Você é o milagre que acontece quando dois corações batem no mesmo ritmo."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Se cada estação do ano fosse um momento, todas seriam para amar você."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Te amar é como finalmente estar completo depois de uma vida inteira incompleto."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Você transformou meus medos em confiança apenas por acreditar em mim."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Amo como seu amor me faz querer conquistar o mundo para colocá-lo a seus pés."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Você é a resposta para todas as perguntas que a vida me fazia."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Se cada momento fosse uma joia, você seria meu tesouro mais precioso."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Te amar é como finalmente encontrar meu lugar no universo."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Você é a canção que meu coração canta mesmo quando não há música."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Amo como seu amor transforma meus dias em aventuras emocionantes."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Você é o milagre que acontece quando o destino e a vontade se encontram."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Se cada suspiro fosse um pensamento, todos seriam sobre você."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Te amar é como finalmente entender o verdadeiro significado da felicidade."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Você transformou minha vida em uma história que vale a pena ser contada."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Amo como seu amor me faz sentir que posso ser herói da minha própria história."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+<div class="phrase-card">
+    <div class="phrase-card-content">"Você é a razão pela qual meu coração sabe que o amor verdadeiro existe."</div>
+    <div class="phrase-card-author">- Anônimo</div>
+</div>
+                <div class="phrase-card">
+                    <div class="phrase-card-content">"Te amo não apenas pelo que você é, mas pelo que eu sou quando estou com você."</div>
+                    <div class="phrase-card-author">- Elizabeth Barrett Browning</div>
+                </div>
+                
+                <div class="phrase-card">
+                    <div class="phrase-card-content">"Amar não é olhar um para o outro, é olhar juntos na mesma direção."</div>
+                    <div class="phrase-card-author">- Antoine de Saint-Exupéry</div>
+                </div>
+                
+                <div class="phrase-card">
+                    <div class="phrase-card-content">"O amor é a única coisa que dobra quando você divide."</div>
+                    <div class="phrase-card-author">- Albert Schweitzer</div>
+                </div>
+                
+                <div class="phrase-card">
+                    <div class="phrase-card-content">"Eu te amo como certas coisas escuras devem ser amadas, em segredo, entre a sombra e a alma."</div>
+                    <div class="phrase-card-author">- Pablo Neruda</div>
+                </div>
+                
+                <div class="phrase-card">
+                    <div class="phrase-card-content">"O verdadeiro amor não tem fim feliz, porque o verdadeiro amor nunca termina."</div>
+                    <div class="phrase-card-author">- Jeremy Taylor</div>
+                </div>
+                
+                <div class="phrase-card">
+                    <div class="phrase-card-content">"Amar é encontrar na felicidade do outro a própria felicidade."</div>
+                    <div class="phrase-card-author">- Gottfried Wilhelm Leibniz</div>
+                </div>
+                
+                <div class="phrase-card">
+                    <div class="phrase-card-content">"Eu escolho você. E eu vou continuar escolhendo você, todo santo dia."</div>
+                    <div class="phrase-card-author">- Anônimo</div>
+                </div>
+                
+                <div class="phrase-card">
+                    <div class="phrase-card-content">"O amor é quando a felicidade do outro é mais importante que a sua."</div>
+                    <div class="phrase-card-author">- H. Jackson Brown Jr.</div>
+                </div>
+                
+                <div class="phrase-card">
+                    <div class="phrase-card-content">"Eu não preciso de um paraíso, porque eu te encontrei. Eu não preciso de sonhos, porque eu já tenho você."</div>
+                    <div class="phrase-card-author">- Anônimo</div>
+                </div>
+                
+                <div class="phrase-card">
+                    <div class="phrase-card-content">"O amor é a amizade que pega fogo."</div>
+                    <div class="phrase-card-author">- Bruce Lee</div>
+                </div>
+                
+                <div class="phrase-card">
+                    <div class="phrase-card-content">"Em todo o mundo, não há coração para mim como o seu. Em todo o mundo, não há amor para você como o meu."</div>
+                    <div class="phrase-card-author">- Maya Angelou</div>
+                </div>
+                
+                <div class="phrase-card">
+                    <div class="phrase-card-content">"Eu te amei ontem, te amo ainda hoje, e vou te amar amanhã e todos os dias depois disso."</div>
+                    <div class="phrase-card-author">- Anônimo</div>
+                </div>
+                
+                <div class="phrase-card">
+                    <div class="phrase-card-content">"O amor não faz o mundo girar. O amor é o que faz o passeio valer a pena."</div>
+                    <div class="phrase-card-author">- Franklin P. Jones</div>
+                </div>
+                
+                <div class="phrase-card">
+                    <div class="phrase-card-content">"Eu me perdi em seus olhos e nunca mais quis ser encontrado."</div>
+                    <div class="phrase-card-author">- Anônimo</div>
+                </div>
+                
+                <div class="phrase-card">
+                    <div class="phrase-card-content">"O amor é a poesia dos sentidos."</div>
+                    <div class="phrase-card-author">- Honoré de Balzac</div>
+                </div>
+                
+                <div class="phrase-card">
+                    <div class="phrase-card-content">"Se eu te amo, que importa? Teu mar, teus olhos são meus. Te amo na luz e na sombra. Te amo, te amo. E não canso de te amar."</div>
+                    <div class="phrase-card-author">- Mario Quintana</div>
+                </div>
+                
+                <div class="phrase-card">
+                    <div class="phrase-card-content">"O amor é a flor mais bela que brota na alma."</div>
+                    <div class="phrase-card-author">- Henry Ward Beecher</div>
+                </div>
+                
+                <div class="phrase-card">
+                    <div class="phrase-card-content">"Eu te amo como se ama certas coisas obscuras, secretamente, entre as sombras e a alma."</div>
+                    <div class="phrase-card-author">- Pablo Neruda</div>
+                </div>
+                
+                <div class="phrase-card">
+                    <div class="phrase-card-content">"O amor não precisa ser perfeito, só precisa ser verdadeiro."</div>
+                    <div class="phrase-card-author">- Anônimo</div>
+                </div>
+                
+                <div class="phrase-card">
+                    <div class="phrase-card-content">"Amar você é a coisa mais fácil que já fiz. Nada me faz mais feliz do que fazer você sorrir."</div>
+                    <div class="phrase-card-author">- Anônimo</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela 6 - Configurações -->
+    <div id="screen6" class="screen">
+        <button class="back-btn" onclick="showScreen('screen2')">
+            <i class="fas fa-arrow-left"></i> Voltar
+        </button>
+        
+        <div class="settings-fullscreen">
+            <div class="settings-container">
+                <h2 style="text-align: center; margin-bottom: 30px; color: var(--primary-pink);">
+                    <i class="fas fa-cog"></i> Configurações
+                </h2>
+                
+                <div class="setting-item">
+                    <div class="setting-title">
+                        <i class="fas fa-palette"></i> Tema de Cores
+                    </div>
+                    <div class="theme-colors">
+                        <div class="color-option color-pink active" onclick="changeTheme('pink')" title="Tema Rosa"></div>
+                        <div class="color-option color-purple" onclick="changeTheme('purple')" title="Tema Roxo"></div>
+                        <div class="color-option color-blue" onclick="changeTheme('blue')" title="Tema Azul"></div>
+                        <div class="color-option color-gray" onclick="changeTheme('gray')" title="Tema Cinza"></div>
+                        <div class="color-option color-dark" onclick="changeTheme('dark')" title="Tema Escuro"></div>
+                    </div>
+                </div>
+                
+                <div class="setting-item">
+                    <div class="setting-title">
+                        <i class="fas fa-moon"></i> Modo Escuro/Claro
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="darkModeToggle">
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <p style="font-size: 0.9rem; margin-top: 10px; opacity: 0.7;">Alterna entre modo claro e escuro</p>
+                </div>
+                
+                <div class="setting-item">
+                    <div class="setting-title">
+                        <i class="fas fa-music"></i> Música de Fundo
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="musicToggle">
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <div style="margin-top: 15px;">
+                        <button class="use-btn" onclick="toggleMusic()" id="musicBtn">
+                            <i class="fas fa-play"></i> Tocar Música
+                        </button>
+                    </div>
+                    <p style="font-size: 0.9rem; margin-top: 10px; opacity: 0.7;">Música suave para acompanhar sua leitura</p>
+                </div>
+                
+                <div class="setting-item">
+                    <div class="setting-title">
+                        <i class="fas fa-bell"></i> Notificações Diárias
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="notificationsToggle">
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <p style="font-size: 0.9rem; margin-top: 10px; opacity: 0.7;">Receba uma frase inspiradora todo dia</p>
+                </div>
+                
+                <div class="setting-item">
+                    <div class="setting-title">
+                        <i class="fas fa-trash-alt"></i> Limpar Dados
+                    </div>
+                    <button class="use-btn" onclick="clearAllData()" style="background: #ff4757;">
+                        <i class="fas fa-trash"></i> Limpar Tudo
+                    </button>
+                    <p style="font-size: 0.9rem; margin-top: 10px; opacity: 0.7;">Remove todos os favoritos e configurações</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela 7 - Favoritos -->
+    <div id="screen7" class="screen">
+        <button class="back-btn" onclick="showScreen('screen2')">
+            <i class="fas fa-arrow-left"></i> Voltar
+        </button>
+        
+        <div class="favorites-fullscreen">
+            <div class="favorites-container">
+                <h2 style="text-align: center; margin-bottom: 30px; color: var(--primary-pink);">
+                    <i class="fas fa-heart" style="color: var(--accent-red);"></i> Seus Favoritos
+                </h2>
+                
+                <div id="favoritesList">
+                    <!-- Lista de favoritos será populada dinamicamente -->
+                    <div style="text-align: center; padding: 40px; color: var(--text-dark);">
+                        <i class="far fa-heart" style="font-size: 3rem; margin-bottom: 20px;"></i>
+                        <p>Nenhuma mensagem favoritada ainda</p>
+                        <p style="font-size: 0.9rem; margin-top: 10px; opacity: 0.7;">Clique nos corações para adicionar mensagens aos favoritos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela 8 - Sobre -->
+    <div id="screen8" class="screen">
+        <button class="back-btn" onclick="showScreen('screen2')">
+            <i class="fas fa-arrow-left"></i> Voltar
+        </button>
+        
+        <div class="about-fullscreen">
+            <div class="about-container">
+                <h1 style="text-align: center; margin-bottom: 30px; color: var(--primary-pink);">
+                    <i class="fas fa-info-circle"></i> Sobre o Amor & Poemas
+                </h1>
+                
+                <div class="about-section">
+                    <h2><i class="fas fa-heart"></i> Nosso Propósito</h2>
+                    <p>O Amor & Poemas é uma plataforma dedicada a espalhar amor, positividade e reflexões profundas através de mensagens inspiradoras.</p>
+                    <p>Criado com carinho, nosso objetivo é ajudar as pessoas a expressarem seus sentimentos e encontrarem palavras certas para momentos especiais.</p>
+                </div>
+                
+                <div class="about-section">
+                    <h2><i class="fas fa-star"></i> Recursos Principais</h2>
+                    <p>• <strong>Frase do Dia:</strong> Receba uma mensagem inspiradora diferente a cada dia</p>
+                    <p>• <strong>Reflexões:</strong> Coleção de mensagens profundas para momentos de introspecção</p>
+                    <p>• <strong>Mensagens de Amor:</strong> Frases românticas para apaixonados</p>
+                    <p>• <strong>Favoritos:</strong> Salve suas mensagens preferidas para acessar depois</p>
+                    <p>• <strong>Personalização:</strong> Escolha entre diferentes temas e cores</p>
+                </div>
+                
+                <div class="about-section">
+                    <h2><i class="fas fa-users"></i> Depoimentos</h2>
+                    <p>"Este site transformou minha relação! Agora sempre tenho palavras bonitas para minha namorada." - João S.</p>
+                    <p>"As reflexões me ajudaram em momentos difíceis. Muito obrigada!" - Maria L.</p>
+                    <p>"Adoro a frase do dia! Começo minha manhã com positividade." - Pedro R.</p>
+                </div>
+                
+                <div class="about-section">
+                    <h2><i class="fas fa-shield-alt"></i> Compromisso</h2>
+                    <p>Nos comprometemos a manter uma plataforma segura, positiva e inspiradora para todos os usuários.</p>
+                    <p>Seu bem-estar emocional é nossa prioridade máxima.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela 9 - Contato -->
+    <div id="screen9" class="screen">
+        <button class="back-btn" onclick="showScreen('screen2')">
+            <i class="fas fa-arrow-left"></i> Voltar
+        </button>
+        
+        <div class="contact-fullscreen">
+            <div class="contact-container">
+                <h1 style="text-align: center; margin-bottom: 30px; color: var(--primary-pink);">
+                    <i class="fas fa-phone"></i> Contato
+                </h1>
+                
+                <div style="margin-bottom: 30px;">
+                    <p style="font-size: 1.2rem; margin-bottom: 20px; color: var(--text-dark);">Entre em contato conosco para sugestões, dúvidas ou parcerias:</p>
+                    
+                    <div style="background: rgba(0, 0, 0, 0.05); padding: 20px; border-radius: 15px; margin-bottom: 20px;">
+                        <h3 style="color: var(--primary-pink); margin-bottom: 10px;">
+                            <i class="fas fa-whatsapp"></i> WhatsApp
+                        </h3>
+                        <p style="font-size: 1.5rem; font-weight: bold; color: #25D366;">85 656 2554</p>
+                    </div>
+                </div>
+                
+                <a href="https://wa.me/55856562554" class="whatsapp-btn" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Enviar Mensagem no WhatsApp
+                </a>
+                
+                <div style="margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(0, 0, 0, 0.1);">
+                    <h3 style="color: var(--primary-pink);">
+                        <i class="fas fa-envelope"></i> Outras Formas de Contato
+                    </h3>
+                    <p style="margin-top: 10px; color: var(--text-dark);">Email: contato@amorepoemas.com</p>
+                    <p style="color: var(--text-dark);">Horário de atendimento: Segunda a Sexta, 9h às 18h</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela 10 - Política de Privacidade -->
+    <div id="screen10" class="screen">
+        <button class="back-btn" onclick="showScreen('screen2')">
+            <i class="fas fa-arrow-left"></i> Voltar
+        </button>
+        
+        <div class="about-fullscreen">
+            <div class="about-container">
+                <h1 style="text-align: center; margin-bottom: 30px; color: var(--primary-pink);">
+                    <i class="fas fa-shield-alt"></i> Política de Privacidade
+                </h1>
+                
+                <div class="about-section">
+                    <h2>1. Coleta de Informações</h2>
+                    <p>O Amor & Poemas coleta apenas informações necessárias para o funcionamento básico do aplicativo:</p>
+                    <p>• Preferências de configuração (tema, cores, etc.)</p>
+                    <p>• Mensagens favoritadas pelo usuário</p>
+                    <p>Não coletamos dados pessoais identificáveis sem sua permissão explícita.</p>
+                </div>
+                
+                <div class="about-section">
+                    <h2>2. Uso das Informações</h2>
+                    <p>As informações coletadas são utilizadas exclusivamente para:</p>
+                    <p>• Personalizar sua experiência no aplicativo</p>
+                    <p>• Manter suas mensagens favoritas salvas</p>
+                    <p>• Melhorar a funcionalidade do aplicativo</p>
+                </div>
+                
+                <div class="about-section">
+                    <h2>3. Armazenamento de Dados</h2>
+                    <p>Seus dados são armazenados localmente em seu dispositivo. Não mantemos servidores externos com suas informações pessoais.</p>
+                </div>
+                
+                <div class="about-section">
+                    <h2>4. Compartilhamento de Dados</h2>
+                    <p>Não compartilhamos, vendemos ou alugamos suas informações pessoais para terceiros.</p>
+                </div>
+                
+                <div class="about-section">
+                    <h2>5. Segurança</h2>
+                    <p>Implementamos medidas de segurança para proteger suas informações contra acesso não autorizado.</p>
+                </div>
+                
+                <div class="about-section">
+                    <h2>6. Alterações na Política</h2>
+                    <p>Esta política pode ser atualizada periodicamente. Recomendamos revisá-la regularmente.</p>
+                </div>
+                
+                <div class="about-section">
+                    <h2>7. Contato</h2>
+                    <p>Para questões sobre privacidade, entre em contato pelo WhatsApp: 85 656 2554</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Áudio para música -->
+    <audio id="backgroundMusic" loop>
+        <!-- Música suave de fundo -->
+        <source src="https://assets.mixkit.co/music/preview/mixkit-little-birds-singing-in-the-trees-34.mp3" type="audio/mpeg">
+        Seu navegador não suporta o elemento de áudio.
+    </audio>
+
+    <script>
+        // ========== VARIÁVEIS GLOBAIS ==========
+        let isMusicPlaying = false;
+        let currentTheme = 'pink';
+        let backgroundMusic;
+
+        // ========== FUNÇÕES PRINCIPAIS ==========
+        function showScreen(screenId) {
+            // Esconde todas as telas
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+                screen.style.display = 'none';
+            });
+            
+            // Mostra a tela solicitada
+            const targetScreen = document.getElementById(screenId);
+            if (targetScreen) {
+                targetScreen.style.display = 'block';
+                setTimeout(() => {
+                    targetScreen.classList.add('active');
+                }, 10);
+            }
+            
+            // Atualiza a data atual
+            if (screenId === 'screen3') {
+                updateCurrentDate();
+            }
+            
+            // Atualiza a lista de favoritos
+            if (screenId === 'screen7') {
+                updateFavoritesList();
+            }
+            
+            // Fecha o menu dropdown se estiver aberto
+            document.getElementById('dropdownMenu').classList.remove('active');
+        }
+
+        // ========== INICIALIZAÇÃO ==========
+        window.onload = function() {
+            // Inicializa o áudio
+            backgroundMusic = document.getElementById('backgroundMusic');
+            backgroundMusic.volume = 0.3; // Volume baixo
+            
+            // Mostra o botão continuar após 3 segundos
+            setTimeout(() => {
+                document.getElementById('continueBtn').classList.remove('hidden');
+            }, 3000);
+            
+            // Configura eventos
+            document.getElementById('continueBtn').addEventListener('click', () => {
+                document.getElementById('screen1').classList.add('fade-out');
+                setTimeout(() => {
+                    showScreen('screen2');
+                }, 800);
+            });
+            
+            // Menu três pontos
+            const menuToggle = document.getElementById('menuToggle');
+            const dropdownMenu = document.getElementById('dropdownMenu');
+            
+            menuToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                dropdownMenu.classList.toggle('active');
+            });
+            
+            // Fecha menu ao clicar fora
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('.header-controls')) {
+                    dropdownMenu.classList.remove('active');
+                }
+            });
+            
+            // Botão favorito da frase do dia
+            const favoriteBtn = document.getElementById('favoriteBtn');
+            favoriteBtn.addEventListener('click', function() {
+                toggleFavorite(this);
+                const phrase = document.getElementById('dailyPhrase').textContent;
+                if (this.querySelector('i').classList.contains('fas')) {
+                    addToFavorites(phrase, 'daily');
+                } else {
+                    removeFromFavorites(phrase);
+                }
+            });
+            
+            // Botão usar frase
+            document.getElementById('usePhraseBtn').addEventListener('click', function() {
+                const phrase = document.getElementById('dailyPhrase').textContent;
+                navigator.clipboard.writeText(phrase).then(() => {
+                    alert('Frase copiada para a área de transferência!');
+                });
+            });
+            
+            // Configura corações das reflexões
+            document.querySelectorAll('.message-heart').forEach(heart => {
+                heart.addEventListener('click', function() {
+                    toggleFavorite(this);
+                    const messageText = this.parentElement.querySelector('.message-text').textContent;
+                    
+                    if (this.classList.contains('liked')) {
+                        addToFavorites(messageText, 'reflection');
+                    } else {
+                        removeFromFavorites(messageText);
+                    }
+                });
+            });
+            
+            // Configura corações das frases de amor
+            document.querySelectorAll('.phrase-card').forEach(card => {
+                const heart = document.createElement('button');
+                heart.className = 'message-heart';
+                heart.innerHTML = '<i class="far fa-heart"></i>';
+                heart.style.position = 'absolute';
+                heart.style.top = '15px';
+                heart.style.right = '15px';
+                
+                heart.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    toggleFavorite(this);
+                    const messageText = card.querySelector('.phrase-card-content').textContent;
+                    
+                    if (this.classList.contains('liked')) {
+                        addToFavorites(messageText, 'love');
+                    } else {
+                        removeFromFavorites(messageText);
+                    }
+                });
+                
+                card.style.position = 'relative';
+                card.appendChild(heart);
+            });
+            
+            // Inicializa favoritos no localStorage
+            if (!localStorage.getItem('favorites')) {
+                localStorage.setItem('favorites', JSON.stringify([]));
+            }
+            
+            // Carrega preferências salvas
+            loadPreferences();
+            
+            // Configura toggles das configurações
+            setupSettingsToggles();
+        };
+
+        // ========== FUNÇÕES AUXILIARES ==========
+        function toggleFavorite(element) {
+            const icon = element.querySelector('i');
+            if (icon.classList.contains('far')) {
+                icon.classList.remove('far');
+                icon.classList.add('fas');
+                element.classList.add('liked');
+            } else {
+                icon.classList.remove('fas');
+                icon.classList.add('far');
+                element.classList.remove('liked');
+            }
+        }
+
+        function updateCurrentDate() {
+            const now = new Date();
+            const options = { day: 'numeric', month: 'long', year: 'numeric' };
+            const dateString = now.toLocaleDateString('pt-BR', options);
+            document.getElementById('currentDate').textContent = dateString;
+        }
+
+        function switchTab(tabName) {
+            // Atualiza botões das abas
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Mostra a aba selecionada
+            document.getElementById('reflectionsTab').classList.add('hidden');
+            document.getElementById('imagesTab').classList.add('hidden');
+            document.getElementById(tabName + 'Tab').classList.remove('hidden');
+        }
+
+        // ========== SISTEMA DE FAVORITOS ==========
+        function addToFavorites(text, type) {
+            let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+            // Verifica se já existe
+            const exists = favorites.some(item => item.text === text);
+            if (!exists) {
+                favorites.push({
+                    text: text,
+                    type: type,
+                    date: new Date().toISOString()
+                });
+                localStorage.setItem('favorites', JSON.stringify(favorites));
+            }
+        }
+
+        function removeFromFavorites(text) {
+            let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+            favorites = favorites.filter(item => item.text !== text);
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+        }
+
+        function updateFavoritesList() {
+            const favoritesList = document.getElementById('favoritesList');
+            const favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+            
+            if (favorites.length === 0) {
+                favoritesList.innerHTML = `
+                    <div style="text-align: center; padding: 40px; color: var(--text-dark);">
+                        <i class="far fa-heart" style="font-size: 3rem; margin-bottom: 20px;"></i>
+                        <p>Nenhuma mensagem favoritada ainda</p>
+                        <p style="font-size: 0.9rem; margin-top: 10px; opacity: 0.7;">Clique nos corações para adicionar mensagens aos favoritos</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            favoritesList.innerHTML = '';
+            favorites.forEach((fav, index) => {
+                const item = document.createElement('div');
+                item.className = 'favorite-item';
+                item.innerHTML = `
+                    <div class="favorite-text">${fav.text}</div>
+                    <button class="favorite-remove" onclick="removeFavorite(${index})">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                favoritesList.appendChild(item);
+            });
+        }
+
+        function removeFavorite(index) {
+            let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+            favorites.splice(index, 1);
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            updateFavoritesList();
+        }
+
+        // ========== SISTEMA DE TEMAS ==========
+        function changeTheme(color) {
+            // Remove todas as classes de tema
+            document.body.classList.remove('purple-theme', 'blue-theme', 'gray-theme', 'dark-theme');
+            
+            // Adiciona a classe do tema selecionado
+            if (color !== 'pink') {
+                document.body.classList.add(color + '-theme');
+            }
+            
+            currentTheme = color;
+            
+            // Atualiza botões ativos
+            document.querySelectorAll('.color-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Salva preferência
+            localStorage.setItem('theme', color);
+        }
+
+        // ========== SISTEMA DE MÚSICA ==========
+        function toggleMusic() {
+            const musicBtn = document.getElementById('musicBtn');
+            
+            if (isMusicPlaying) {
+                backgroundMusic.pause();
+                musicBtn.innerHTML = '<i class="fas fa-play"></i> Tocar Música';
+                document.getElementById('musicToggle').checked = false;
+            } else {
+                backgroundMusic.play().catch(e => {
+                    console.log('Autoplay prevented. User interaction required.');
+                    alert('Clique no botão "Tocar Música" para iniciar a reprodução.');
+                });
+                musicBtn.innerHTML = '<i class="fas fa-pause"></i> Pausar Música';
+                document.getElementById('musicToggle').checked = true;
+            }
+            isMusicPlaying = !isMusicPlaying;
+            
+            // Salva preferência
+            localStorage.setItem('musicEnabled', isMusicPlaying);
+        }
+
+        // ========== CONFIGURAÇÕES ==========
+        function setupSettingsToggles() {
+            // Toggle do modo escuro
+            const darkModeToggle = document.getElementById('darkModeToggle');
+            darkModeToggle.addEventListener('change', function() {
+                if (this.checked) {
+                    document.body.classList.add('dark-theme');
+                } else {
+                    document.body.classList.remove('dark-theme');
+                }
+                localStorage.setItem('darkMode', this.checked);
+            });
+            
+            // Carrega estado do modo escuro
+            const darkModeSaved = localStorage.getItem('darkMode') === 'true';
+            darkModeToggle.checked = darkModeSaved;
+            if (darkModeSaved) {
+                document.body.classList.add('dark-theme');
+            }
+            
+            // Toggle da música
+            const musicToggle = document.getElementById('musicToggle');
+            musicToggle.addEventListener('change', function() {
+                if (this.checked) {
+                    if (!isMusicPlaying) {
+                        toggleMusic();
+                    }
+                } else {
+                    if (isMusicPlaying) {
+                        toggleMusic();
+                    }
+                }
+            });
+            
+            // Carrega estado da música
+            const musicEnabled = localStorage.getItem('musicEnabled') === 'true';
+            musicToggle.checked = musicEnabled;
+            if (musicEnabled && !isMusicPlaying) {
+                // A música só inicia com interação do usuário
+                document.getElementById('musicBtn').innerHTML = '<i class="fas fa-play"></i> Tocar Música';
+            }
+            
+            // Toggle de notificações
+            const notificationsToggle = document.getElementById('notificationsToggle');
+            notificationsToggle.addEventListener('change', function() {
+                localStorage.setItem('notifications', this.checked);
+                if (this.checked) {
+                    requestNotificationPermission();
+                }
+            });
+            
+            // Carrega estado das notificações
+            const notificationsEnabled = localStorage.getItem('notifications') === 'true';
+            notificationsToggle.checked = notificationsEnabled;
+        }
+
+        function requestNotificationPermission() {
+            if ("Notification" in window) {
+                Notification.requestPermission().then(permission => {
+                    if (permission === "granted") {
+                        console.log("Permissão para notificações concedida");
+                    }
+                });
+            }
+        }
+
+        function loadPreferences() {
+            // Carrega tema salvo
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme && savedTheme !== 'pink') {
+                changeTheme(savedTheme);
+                // Atualiza visualmente o botão ativo
+                document.querySelectorAll('.color-option').forEach(option => {
+                    option.classList.remove('active');
+                    if (option.classList.contains('color-' + savedTheme)) {
+                        option.classList.add('active');
+                    }
+                });
+            }
+        }
+
+        function clearAllData() {
+            if (confirm('Tem certeza que deseja limpar todos os dados? Isso removerá todos os favoritos e configurações.')) {
+                localStorage.clear();
+                location.reload();
+            }
+        }
+    </script>
+</body>
+</html>
